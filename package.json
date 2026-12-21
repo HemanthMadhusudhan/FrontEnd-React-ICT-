@@ -1,0 +1,33 @@
+{
+  "name": "hogwarts-school-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"python server.py\" \"vite\"",
+    "build": "vite build && node scripts/copy-assets.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "@shadergradient/react": "^2.4.20",
+    "camera-controls": "^3.1.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "liquid-glass-react": "^1.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0",
+    "symbiote-toggle": "github:vishalx0707/symbiote",
+    "three": "^0.187.0",
+    "three-stdlib": "^2.36.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^6.0.7"
+  }
+}
