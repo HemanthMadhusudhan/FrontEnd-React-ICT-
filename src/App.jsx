@@ -1,10 +1,12 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import "../assets/hogwarts-theme.css";
 import { commonDescription, institution } from "./constants.js";
 import { Footer, Header, PageEffects } from "./components/SiteLayout.jsx";
 import SmoothScroll from "./components/SmoothScroll.jsx";
 import HomePage from "./pages/HomePage.jsx";
+
+const HarryBroomRider3D = lazy(() => import("./components/HarryBroomRider3D.jsx"));
 
 const EnquiryPage = lazy(() => import("./pages/EnquiryPage.jsx"));
 const LoginPage = lazy(() => import("./pages/LoginPage.jsx"));
@@ -58,6 +60,19 @@ export default function App() {
   const page = routes[path] || { title: "Page not found", description: commonDescription, Component: NotFoundPage };
   const Page = page.Component;
   const isOffice = path === "/admin";
+  const [showBroomCursor, setShowBroomCursor] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(min-width: 768px) and (pointer: fine)").matches
+      : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px) and (pointer: fine)");
+    const sync = (event) => setShowBroomCursor(event.matches);
+    sync(mq);
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     document.title = `${page.title} | ${institution}`;
@@ -73,6 +88,11 @@ export default function App() {
         <Page />
       </Suspense>
       <Footer isOffice={isOffice} />
+      {showBroomCursor && (
+        <Suspense fallback={null}>
+          <HarryBroomRider3D />
+        </Suspense>
+      )}
       <PageEffects key={path} />
     </>
   );

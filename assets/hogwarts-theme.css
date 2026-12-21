@@ -1292,6 +1292,8 @@ h1, h2, h3, h4, p, ul, ol, figure {
 }
 
 .bk-foot__meta {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
@@ -1314,6 +1316,13 @@ h1, h2, h3, h4, p, ul, ol, figure {
   gap: 8px;
 }
 
+.bk-foot__meta a {
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
 .bk-foot__meta a:hover {
   color: var(--gold);
 }
@@ -1321,7 +1330,12 @@ h1, h2, h3, h4, p, ul, ol, figure {
 .bk-foot__legal {
   margin-top: 10px;
   font-size: 13px;
-  color: rgba(255, 254, 226, 0.6);
+  color: rgba(255, 254, 226, 0.72);
+}
+
+.bk-foot__legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .bk-foot__clock {
@@ -1331,9 +1345,11 @@ h1, h2, h3, h4, p, ul, ol, figure {
 }
 
 .bk-foot__wordmark {
+  position: relative;
+  z-index: 1;
   font-family: var(--display);
   font-size: clamp(72px, 21.8vw, 360px);
-  line-height: 0.78;
+  line-height: 0.88;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-align: center;
@@ -1342,6 +1358,28 @@ h1, h2, h3, h4, p, ul, ol, figure {
   margin-top: 18px;
   margin-bottom: -0.06em;
   user-select: none;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   FLOATING 3D HARRY POTTER BROOMSTICK CURSOR
+   ========================================================================== */
+.harry-broom-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 228px;
+  height: 228px;
+  z-index: 150;
+  pointer-events: none;
+  will-change: transform;
+  user-select: none;
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .harry-broom-stage {
+    display: none;
+  }
 }
 
 /* ==========================================================================
